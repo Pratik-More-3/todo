@@ -72,3 +72,28 @@ function onTodoAdd(eve) {
 
     
 }
+
+
+// Delete Todo
+function onDelete(ele) {
+    let Remove_Id = ele.closest('li').id;
+    Swal.fire({
+        title: `Do you want to remove the todo with id ${Remove_Id}?`,
+        showDenyButton: true,
+        confirmButtonText: 'Confirm',
+        denyButtonText: "Don't remove"
+    }).then(result => {
+        if (result.isConfirmed) {
+            let removeIndex = todosArr.findIndex(t => t.todoId === Remove_Id);
+            if (removeIndex === -1) return;
+            todosArr.splice(removeIndex, 1);
+            localStorage.setItem('todosArr', JSON.stringify(todosArr));
+            ele.closest('li').remove();
+            Swal.fire({
+                title: 'Todo removed successfully!',
+                icon: 'success',
+                timer: 3000
+            });
+        }
+    });
+}
