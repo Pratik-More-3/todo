@@ -97,3 +97,48 @@ function onDelete(ele) {
         }
     });
 }
+
+
+
+// Edit Todo
+function onEdit(ele) {
+    let Edit_Id = ele.closest('li').id;
+    localStorage.setItem('Edit_Id', Edit_Id);
+    let Edit_Obj = todosArr.find(t => t.todoId === Edit_Id);
+    if (!Edit_Obj) return;
+    todoItemControl.value = Edit_Obj.todoItem;
+    addTodoBtn.classList.add('d-none');
+    updateTodoBtn.classList.remove('d-none');
+    addTaskTitle.innerText = 'Edit Item';
+}
+// Update Todo
+function onTodoUpdate() {
+    let Updated_Id = localStorage.getItem('Edit_Id');
+    if (todoItemControl.value.trim() === '') {
+        Swal.fire('Please enter a Todo');
+        return;
+    }
+    let getIndex = todosArr.findIndex(t => t.todoId === Updated_Id);
+    if (getIndex === -1) return;
+    let Updated_Obj = {
+        todoItem: todoItemControl.value,
+        todoId: Updated_Id
+    };
+    todosArr[getIndex] = Updated_Obj;
+    localStorage.setItem('todosArr', JSON.stringify(todosArr));
+    todoForm.reset();
+    updateTodoBtn.classList.add('d-none');
+    addTodoBtn.classList.remove('d-none');
+    addTaskTitle.innerText = 'Add a Task';
+    let li = document.getElementById(Updated_Id);
+    li.firstElementChild.innerText = Updated_Obj.todoItem;
+    localStorage.removeItem('Edit_Id');
+    Swal.fire({
+        title: 'Todo updated successfully!',
+        icon: 'success',
+        timer: 3000
+    });
+}
+// Event Listeners
+todoForm.addEventListener('submit', onTodoAdd);
+updateTodoBtn.addEventListener('click', onTodoUpdate);
