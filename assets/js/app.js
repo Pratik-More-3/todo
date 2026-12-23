@@ -34,3 +34,41 @@ function createList(arr) {
     todosContainer.innerHTML = result;
 }
 createList(todosArr);
+// Add Todo
+function onTodoAdd(eve) {
+    eve.preventDefault();
+    if (todoItemControl.value.trim() === '') {
+        Swal.fire('Please enter a Todo');
+        return;
+    }
+    let todoObj = {
+        todoItem: todoItemControl.value,
+        todoId: crypto.randomUUID()
+    };
+    todosArr.unshift(todoObj);
+    localStorage.setItem('todosArr', JSON.stringify(todosArr));
+    todoForm.reset();
+
+
+
+
+    let li = document.createElement('li');
+    li.classList.add('list-group-item', 'd-flex', 'justify-content-between');
+    li.id = todoObj.todoId;
+    li.innerHTML = `
+        <strong>${todoObj.todoItem}</strong>
+        <div>
+            <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)">Edit</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="onDelete(this)">Remove</button>
+        </div>
+    `;
+
+
+    todosContainer.prepend(li);
+    Swal.fire({
+        title: 'New todo item created successfully!',
+        timer: 3000
+    });
+
+    
+}
